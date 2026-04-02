@@ -1,0 +1,56 @@
+ {/* MAIN */}
+      <div className="flex flex-1 z-[9999] gap-[1vw] py-[1vw]">
+
+        {/* LEFT - QR */}
+        <div className="w-[36%] bg-slate-800/60 rounded-2xnonel flex flex-col items-center justify-center px-[2vw] py-[3vh] shadow-xl">
+
+          <h2 className="text-[clamp(16px,1.6vw,26px)] font-black mb-[1vh]">
+            QR ABSENSI
+          </h2>
+
+          <div className="bg-white w-[85%] max-w-[550px] aspect-square p-[2vw] rounded-2vw] flex items-center justify-center shadow-[0_0_40px_rgba(59,130,246,0.4)]">
+
+            {SCHOOL_ID ? (
+              <QRCodeSVG
+                value={STATIC_QR_VALUE}
+                style={{ width: "100%", height: "100%" }}
+                level="H"
+                includeMargin
+                imageSettings={{
+                  src: schoolLogo,
+                  height: 26,
+                  width: 26,
+                  excavate: true,
+                }}
+              />
+            ) : (
+              <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            )}
+
+          </div>
+
+          <p className="text-[clamp(10px,1vw,14px)] text-slate-400 mt-[2vh] text-center">
+            Scan menggunakan HP untuk absensi
+          </p>
+
+          <div className="animate-pulse text-[clamp(16px,2vw,28px)] font-bold text-blue-400 mt-4">
+            SCAN DISINI
+          </div>
+        </div>
+
+        {/* RIGHT - VIDEO */}
+        <div className="flex-1 bg-black rounded-none overflow-hidden shadow-xl">
+          {videoList.length > 0 ? (
+            <YoutubeRotator
+              videoIds={videoList}
+              currentIndex={currentVideoIndex}
+              setIndex={setCurrentVideoIndex}
+            />
+          ) : (
+            <div className="h-full w-full flex items-center justify-center">
+              <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            </div>
+          )}
+        </div>
+
+      </div>
